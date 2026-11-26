@@ -1,0 +1,18 @@
+services:
+  gare-db:
+    image: postgres:16-alpine
+    container_name: gare_db
+    environment:
+      POSTGRES_USER: gare_user
+      POSTGRES_PASSWORD: motdepasse_a_changer
+      POSTGRES_DB: gare_db
+    ports:
+      - "5442:5432"
+    volumes:
+      - gare_db_data:/var/lib/postgresql/data
+      - ./service-gare/database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro,Z
+      - ./service-gare/database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro,Z
+      - ./service-gare/database/test-db.sql:/docker-entrypoint-initdb.d/03-test-db.sql:ro,Z
+
+volumes:
+  gare_db_data:

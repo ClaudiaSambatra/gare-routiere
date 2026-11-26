@@ -1,0 +1,24 @@
+{
+  "name": "plateforme-simulee",
+  "version": "1.0.0",
+  "description": "Simulation de la plateforme communale ILAFITANY : API Gateway, Service Flotte et Service Paiement",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "http-proxy-middleware": "^4.2.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "socket.io": "^4.8.4",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
